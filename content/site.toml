@@ -14,7 +14,7 @@ tagline = "Staff AI engineer. From surgical robots to language models: I take a 
 meta = "Lisbon · remote · EN / PT"
 
 # Cards, in order. color: o (orange), b (blue), y (yellow), g (green), k5 (black), l (lilac), m (mint), p (pink).
-# width: w4, w5, w6, w7, w8 or w12 out of 12 columns per row.
+# width: w4, w5, w6, w7, w8 or w12 out of 12 columns per row. drawing: a file in templates/drawings/ (without .svg).
 
 [[cards]]
 word = "Segmentation"
@@ -22,6 +22,7 @@ kicker = "Microscope · OCT"
 text = "Pixel-accurate outlines of the cornea, iris, lens and incisions, in surgical video and optical coherence tomography volumes."
 color = "o"
 width = "w7"
+drawing = "segmentation"
 
 [[cards]]
 word = "Tracking"
@@ -29,6 +30,7 @@ kicker = "Frame by frame"
 text = "Multi-object trackers that follow instruments and anatomy through live surgical video."
 color = "b"
 width = "w5"
+drawing = "tracking"
 
 [[cards]]
 word = "Detection"
@@ -36,6 +38,7 @@ kicker = "Instruments · landmarks"
 text = "Real-time detectors for surgical tool tips and markers, trained and compared across model families."
 color = "y"
 width = "w4"
+drawing = "detection"
 
 [[cards]]
 word = "Transformers"
@@ -43,6 +46,7 @@ kicker = "Vision backbones"
 text = "Self-supervised Vision Transformers as feature extractors under segmentation heads."
 color = "g"
 width = "w4"
+drawing = "transformers"
 
 [[cards]]
 word = "Diffusion"
@@ -50,6 +54,7 @@ kicker = "Generative pretraining"
 text = "Encoders pretrained with a denoising objective on unlabeled surgical images, instead of generic weights."
 color = "p"
 width = "w4"
+drawing = "diffusion"
 
 [[cards]]
 word = "Quantization"
@@ -57,6 +62,7 @@ kicker = "FP16 · INT8"
 text = "Quantization-aware training and lower-precision engines that keep accuracy while cutting latency."
 color = "k5"
 width = "w5"
+drawing = "quantization"
 
 [[cards]]
 word = "Real-time"
@@ -64,6 +70,7 @@ kicker = "1 Hz → 50 Hz"
 text = "TensorRT engines and zero-copy GPU memory between acquisition and inference made a model fast enough for live surgery."
 color = "b"
 width = "w7"
+drawing = "real-time"
 
 [[cards]]
 word = "Simulation"
@@ -71,6 +78,7 @@ kicker = "Synthetic ground truth"
 text = "Simulated surgical scenes that write pixel-accurate labels for every frame, to test and train vision models."
 color = "m"
 width = "w6"
+drawing = "simulation"
 
 [[cards]]
 word = "Robotics"
@@ -78,6 +86,7 @@ kicker = "Automated cataract surgery"
 text = "Vision for a surgical robot: models whose outputs the robot's planner acts on, under clinical release criteria."
 color = "o"
 width = "w6"
+drawing = "robotics"
 
 [[cards]]
 word = "Active learning"
@@ -85,6 +94,7 @@ kicker = "Smarter labeling"
 text = "Uncertainty picks the hardest images for annotators first."
 color = "l"
 width = "w4"
+drawing = "active-learning"
 
 [[cards]]
 word = "Uncertainty"
@@ -92,6 +102,7 @@ kicker = "Calibration · drift"
 text = "Confidence calibration and out-of-distribution detection flag data the model has not seen."
 color = "y"
 width = "w4"
+drawing = "uncertainty"
 
 [[cards]]
 word = "Multi-GPU"
@@ -99,6 +110,7 @@ kicker = "Distributed training"
 text = "From single machines to a multi-node GPU cluster with data-parallel training."
 color = "g"
 width = "w4"
+drawing = "multi-gpu"
 
 [[cards]]
 word = "LLMs"
@@ -106,6 +118,7 @@ kicker = "Turing · OpenAI"
 text = "Alignment work on the behavior of ChatGPT with OpenAI researchers."
 color = "k5"
 width = "w4"
+drawing = "llms"
 
 [[cards]]
 word = "Agents"
@@ -113,6 +126,7 @@ kicker = "Built and launched"
 text = "An LLM agent for WhatsApp that qualifies leads and books appointments on its own."
 color = "p"
 width = "w4"
+drawing = "agents"
 
 [[cards]]
 word = "MLOps"
@@ -120,6 +134,7 @@ kicker = "Reproducible models"
 text = "Experiment tracking, model registry, regression tests and release reports with MLflow."
 color = "l"
 width = "w4"
+drawing = "mlops"
 
 [[cards]]
 word = "Open source"
@@ -127,6 +142,7 @@ kicker = "Open work"
 text = "Fixes and examples for the vision and inference libraries I use every day."
 color = "k5"
 width = "w12"
+drawing = "open-source"
 in_progress = true
 
 [contact]

@@ -63,6 +63,20 @@ h1 em{font-style:normal;color:var(--c1)}
 .stack span{flex:1;border-radius:8px 8px 4px 4px;background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{font-family:var(--mono);font-size:13px;border:1.5px solid currentColor;border-radius:999px;padding:4px 10px}
+.card .ill{position:absolute;top:22px;right:22px;width:min(24%,104px);height:auto;max-height:none;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:.32;pointer-events:none;transition:opacity .4s ease}
+.ill path,.ill circle,.ill rect{stroke-dasharray:1;stroke-dashoffset:0}
+.ill .dash{stroke-dasharray:.03 .03}
+.card:has(.soon) .ill{top:60px}
+.card.play .ill{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .card.play .ill path:not(.dash),.card.play .ill circle,.card.play .ill rect{animation:draw 1.15s cubic-bezier(.65,0,.35,1) both}
+  .card.play .ill .dash{animation:fade .9s ease both .35s}
+  .card.play .ill > :nth-child(2){animation-delay:.12s}.card.play .ill > :nth-child(3){animation-delay:.24s}
+  .card.play .ill > :nth-child(4){animation-delay:.36s}.card.play .ill > :nth-child(5){animation-delay:.48s}.card.play .ill > :nth-child(6){animation-delay:.6s}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+}
+@media (max-width:900px){.card .ill{width:min(22%,84px)}}
 
 footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
 .cta{background:var(--c1);color:#111;border-radius:30px;padding:clamp(28px,5vw,60px);display:grid;gap:22px}
@@ -95,67 +109,67 @@ footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
 
 <div class="wrap grid" id="work">
   <article class="card o w7">
-    <span class="k">Microscope · OCT</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M10 60 C35 22 85 22 110 60 C85 98 35 98 10 60Z"/><circle pathLength="1" cx="60" cy="60" r="17"/><path pathLength="1" class="dash" d="M38 54 C45 36 78 38 82 55 C86 74 62 84 48 76 C38 70 35 62 38 54Z"/></svg><span class="k">Microscope · OCT</span>
     <div><div class="word" style="--f:13.8cqi">Segmentation</div><p>Pixel-accurate outlines of the cornea, iris, lens and incisions, in surgical video and optical coherence tomography volumes.</p></div>
   </article>
   <article class="card b w5">
-    <span class="k">Frame by frame</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" class="dash" d="M12 98 C34 92 38 58 58 56 C80 54 82 26 108 18"/><rect pathLength="1" x="4" y="88" width="16" height="16" rx="3"/><rect pathLength="1" x="50" y="48" width="16" height="16" rx="3"/><rect pathLength="1" x="100" y="10" width="16" height="16" rx="3"/></svg><span class="k">Frame by frame</span>
     <div><div class="word" style="--f:20.6cqi">Tracking</div><p>Multi-object trackers that follow instruments and anatomy through live surgical video.</p></div>
   </article>
   <article class="card y w4">
-    <span class="k">Instruments · landmarks</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M14 34V14h20M86 14h20v20M106 86v20H86M34 106H14V86"/><circle pathLength="1" cx="60" cy="60" r="22"/><path pathLength="1" d="M60 30v14M60 76v14M30 60h14M76 60h14"/></svg><span class="k">Instruments · landmarks</span>
     <div><div class="word" style="--f:18.3cqi">Detection</div><p>Real-time detectors for surgical tool tips and markers, trained and compared across model families.</p></div>
   </article>
   <article class="card g w4">
-    <span class="k">Vision backbones</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><rect pathLength="1" x="10" y="70" width="22" height="22" rx="4"/><rect pathLength="1" x="49" y="70" width="22" height="22" rx="4"/><rect pathLength="1" x="88" y="70" width="22" height="22" rx="4"/><path pathLength="1" d="M21 70 C21 30 60 30 60 70M60 70 C60 30 99 30 99 70M21 70 C21 8 99 8 99 70"/></svg><span class="k">Vision backbones</span>
     <div><div class="word" style="--f:13.8cqi">Transformers</div><p>Self-supervised Vision Transformers as feature extractors under segmentation heads.</p></div>
   </article>
   <article class="card p w4">
-    <span class="k">Generative pretraining</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" class="dash" d="M14 20h1M30 14h1M22 36h1M42 26h1M12 52h1M36 46h1M52 12h1M28 62h1"/><path pathLength="1" d="M60 60m-4 0a4 4 0 1 0 8 0a10 10 0 1 0-20 0a16 16 0 1 0 32 0a22 22 0 1 0-44 0a28 28 0 1 0 56 0"/></svg><span class="k">Generative pretraining</span>
     <div><div class="word" style="--f:18.3cqi">Diffusion</div><p>Encoders pretrained with a denoising objective on unlabeled surgical images, instead of generic weights.</p></div>
   </article>
   <article class="card k5 w5">
-    <span class="k">FP16 · INT8</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M8 80 C28 20 52 20 60 60 C68 100 92 100 112 40"/><path pathLength="1" class="dash" d="M8 80h12V44h12V28h12v12h12v28h12v20h12V84h12V60h12V40h4"/></svg><span class="k">FP16 · INT8</span>
     <div><div class="word" style="--f:13.8cqi">Quantization</div><p>Quantization-aware training and lower-precision engines that keep accuracy while cutting latency.</p></div>
   </article>
   <article class="card b w7">
-    <span class="k">1 Hz → 50 Hz</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M8 60h18l8-30 12 60 10-44 8 24 8-10h40"/><circle pathLength="1" cx="104" cy="60" r="6"/></svg><span class="k">1 Hz → 50 Hz</span>
     <div><div class="word" style="--f:18.3cqi">Real-time</div><p>TensorRT engines and zero-copy GPU memory between acquisition and inference made a model fast enough for live surgery.</p></div>
   </article>
   <article class="card m w6">
-    <span class="k">Synthetic ground truth</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M30 40l30-16 30 16v40l-30 16-30-16Z"/><path pathLength="1" d="M30 40l30 16 30-16M60 56v40"/><path pathLength="1" class="dash" d="M8 104l104-2M20 112l80-1"/></svg><span class="k">Synthetic ground truth</span>
     <div><div class="word" style="--f:16.5cqi">Simulation</div><p>Simulated surgical scenes that write pixel-accurate labels for every frame, to test and train vision models.</p></div>
   </article>
   <article class="card o w6">
-    <span class="k">Automated cataract surgery</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M20 108h44M42 108V88"/><circle pathLength="1" cx="42" cy="82" r="6"/><path pathLength="1" d="M46 78l26-30"/><circle pathLength="1" cx="76" cy="44" r="6"/><path pathLength="1" d="M80 40l22 8"/><path pathLength="1" d="M102 48l10-8M102 48l8 12"/></svg><span class="k">Automated cataract surgery</span>
     <div><div class="word" style="--f:20.6cqi">Robotics</div><p>Vision for a surgical robot: models whose outputs the robot's planner acts on, under clinical release criteria.</p></div>
   </article>
   <article class="card l w4">
-    <span class="k">Smarter labeling</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 16a44 44 0 1 1-40 26"/><path pathLength="1" d="M12 30l8 12 12-6"/><path pathLength="1" d="M50 50c0-12 20-12 20 0 0 8-10 8-10 18"/><circle pathLength="1" cx="60" cy="80" r="2"/></svg><span class="k">Smarter labeling</span>
     <div><div class="word" style="--f:11.0cqi">Active learning</div><p>Uncertainty picks the hardest images for annotators first.</p></div>
   </article>
   <article class="card y w4">
-    <span class="k">Calibration · drift</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M6 96C30 96 40 24 60 24S90 96 114 96"/><path pathLength="1" d="M6 100h108"/><path pathLength="1" class="dash" d="M88 96V70M98 96V84M108 96V92"/></svg><span class="k">Calibration · drift</span>
     <div><div class="word" style="--f:15.0cqi">Uncertainty</div><p>Confidence calibration and out-of-distribution detection flag data the model has not seen.</p></div>
   </article>
   <article class="card g w4">
-    <span class="k">Distributed training</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><rect pathLength="1" x="12" y="12" width="36" height="36" rx="5"/><rect pathLength="1" x="72" y="12" width="36" height="36" rx="5"/><rect pathLength="1" x="12" y="72" width="36" height="36" rx="5"/><rect pathLength="1" x="72" y="72" width="36" height="36" rx="5"/><path pathLength="1" d="M48 30h24M48 90h24M30 48v24M90 48v24"/></svg><span class="k">Distributed training</span>
     <div><div class="word" style="--f:18.3cqi">Multi-GPU</div><p>From single machines to a multi-node GPU cluster with data-parallel training.</p></div>
   </article>
   <article class="card k5 w4">
-    <span class="k">Turing · OpenAI</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M14 20h92a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H52l-22 18V80H14a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8Z"/><path pathLength="1" d="M24 40h60M24 52h72M24 64h40"/></svg><span class="k">Turing · OpenAI</span>
     <div><div class="word" style="--f:24cqi">LLMs</div><p>Alignment work on the behavior of ChatGPT with OpenAI researchers.</p></div>
   </article>
   <article class="card p w4">
-    <span class="k">Built and launched</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="24" cy="60" r="12"/><circle pathLength="1" cx="92" cy="24" r="12"/><circle pathLength="1" cx="92" cy="96" r="12"/><path pathLength="1" d="M35 54l45-24M35 66l45 24M92 36v48"/></svg><span class="k">Built and launched</span>
     <div><div class="word" style="--f:24cqi">Agents</div><p>An LLM agent for WhatsApp that qualifies leads and books appointments on its own.</p></div>
   </article>
   <article class="card l w4">
-    <span class="k">Reproducible models</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M60 14a46 46 0 1 1-46 46"/><path pathLength="1" d="M8 52l6 10 10-6"/><circle pathLength="1" cx="60" cy="14" r="6"/><circle pathLength="1" cx="100" cy="82" r="6"/><circle pathLength="1" cx="20" cy="82" r="6"/></svg><span class="k">Reproducible models</span>
     <div><div class="word" style="--f:24cqi">MLOps</div><p>Experiment tracking, model registry, regression tests and release reports with MLflow.</p></div>
   </article>
   <article class="card k5 w12">
-    <span class="soon">In progress</span><span class="k">Open work</span>
+    <span class="soon">In progress</span><svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><circle pathLength="1" cx="30" cy="20" r="7"/><circle pathLength="1" cx="30" cy="100" r="7"/><circle pathLength="1" cx="90" cy="44" r="7"/><path pathLength="1" d="M30 27v66M90 51c0 26-60 18-60 42"/></svg><span class="k">Open work</span>
     <div><div class="word" style="--f:15.0cqi">Open source</div><p>Fixes and examples for the vision and inference libraries I use every day.</p></div>
   </article>
 </div>
@@ -172,5 +186,19 @@ footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
   </div>
   <div class="fine"><span>© Daniel David, 2026</span><span>Remote from Portugal · contractor or employer of record</span></div>
 </footer>
+<script>
+(() => {
+  const cards = [...document.querySelectorAll(".card")];
+  const play = (c) => { c.classList.remove("play"); void c.offsetWidth; c.classList.add("play"); };
+  cards.forEach((c) => {
+    c.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") play(c); });
+    c.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") c.classList.remove("play"); });
+  });
+  if (!matchMedia("(hover: hover)").matches && "IntersectionObserver" in window) {   // touch screens: draw once as each card comes into view
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }), {threshold: .55});
+    cards.forEach((c) => io.observe(c));
+  }
+})();
+</script>
 </body>
 </html>

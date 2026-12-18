@@ -62,6 +62,20 @@ h1 em{font-style:normal;color:var(--c1)}
 .stack span{flex:1;border-radius:8px 8px 4px 4px;background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{font-family:var(--mono);font-size:13px;border:1.5px solid currentColor;border-radius:999px;padding:4px 10px}
+.card .ill{position:absolute;top:22px;right:22px;width:min(24%,104px);height:auto;max-height:none;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:.32;pointer-events:none;transition:opacity .4s ease}
+.ill path,.ill circle,.ill rect{stroke-dasharray:1;stroke-dashoffset:0}
+.ill .dash{stroke-dasharray:.03 .03}
+.card:has(.soon) .ill{top:60px}
+.card.play .ill{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .card.play .ill path:not(.dash),.card.play .ill circle,.card.play .ill rect{animation:draw 1.15s cubic-bezier(.65,0,.35,1) both}
+  .card.play .ill .dash{animation:fade .9s ease both .35s}
+  .card.play .ill > :nth-child(2){animation-delay:.12s}.card.play .ill > :nth-child(3){animation-delay:.24s}
+  .card.play .ill > :nth-child(4){animation-delay:.36s}.card.play .ill > :nth-child(5){animation-delay:.48s}.card.play .ill > :nth-child(6){animation-delay:.6s}
+  @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+}
+@media (max-width:900px){.card .ill{width:min(22%,84px)}}
 
 footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
 .cta{background:var(--c1);color:#111;border-radius:30px;padding:clamp(28px,5vw,60px);display:grid;gap:22px}
@@ -105,5 +119,19 @@ ${links}    </div>
   </div>
   <div class="fine"><span>© ${name}, ${year}</span><span>${note}</span></div>
 </footer>
+<script>
+(() => {
+  const cards = [...document.querySelectorAll(".card")];
+  const play = (c) => { c.classList.remove("play"); void c.offsetWidth; c.classList.add("play"); };
+  cards.forEach((c) => {
+    c.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") play(c); });
+    c.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") c.classList.remove("play"); });
+  });
+  if (!matchMedia("(hover: hover)").matches && "IntersectionObserver" in window) {   // touch screens: draw once as each card comes into view
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }), {threshold: .55});
+    cards.forEach((c) => io.observe(c));
+  }
+})();
+</script>
 </body>
 </html>

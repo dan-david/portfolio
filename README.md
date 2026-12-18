@@ -9,7 +9,8 @@ One static page, no framework: hand-written HTML, CSS and a few lines of JavaScr
 [`content/site.toml`](content/site.toml); a small standard-library script ([`build.py`](build.py)) puts it into the
 template and writes `public/index.html`.
 
-- **Cards for the ideas I work with** (segmentation, transformers, quantization, agents…).
+- **Cards for the ideas I work with** (segmentation, transformers, quantization, agents…), each with a line drawing
+  that draws itself when you hover it (SVG `stroke-dashoffset` animation; on touch screens it plays once as the card scrolls into view).
 - **Fast:** one HTML file of about 20 KB plus two web fonts; no images to load.
 
 ## Edit the content
@@ -19,7 +20,8 @@ $EDITOR content/site.toml       # name, headline, cards, links
 uv run python build.py         # writes public/index.html
 ```
 
-Every value is HTML-escaped; in the headline, `*text*` is highlighted. Cards pick a colour and a width. CI fails if `public/index.html` is not rebuilt after a content change.
+Every value is HTML-escaped; in the headline, `*text*` is highlighted. Cards pick a colour, a width and a drawing from
+[`templates/drawings/`](templates/drawings). CI fails if `public/index.html` is not rebuilt after a content change.
 
 ## Run it
 
