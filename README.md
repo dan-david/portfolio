@@ -5,6 +5,22 @@
 
 My personal site: **[danieldavid.apexdigitallabs.io](https://danieldavid.apexdigitallabs.io)**
 
+One static page, no framework: hand-written HTML, CSS and a few lines of JavaScript. The text lives in
+[`content/site.toml`](content/site.toml); a small standard-library script ([`build.py`](build.py)) puts it into the
+template and writes `public/index.html`.
+
+- **Cards for the ideas I work with** (segmentation, transformers, quantization, agents…).
+- **Fast:** one HTML file of about 20 KB plus two web fonts; no images to load.
+
+## Edit the content
+
+```bash
+$EDITOR content/site.toml       # name, headline, cards, links
+uv run python build.py         # writes public/index.html
+```
+
+Every value is HTML-escaped; in the headline, `*text*` is highlighted. Cards pick a colour and a width. CI fails if `public/index.html` is not rebuilt after a content change.
+
 ## Run it
 
 ```bash
@@ -17,7 +33,7 @@ headers (Content-Security-Policy, nosniff, no framing). Any static host works ju
 ## How it is checked
 
 - **CI** (GitHub Actions, every push and pull request): ruff lint and format; pytest for the server (no path traversal,
-  strict headers).
+  strict headers), the build (escaping, validation, up to date).
 
 ## Development
 
