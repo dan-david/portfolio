@@ -2,10 +2,175 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Daniel David</title>
+<meta name="description" content="Daniel David, Staff AI engineer in Lisbon. Computer vision for surgical robotics and the engineering that makes it run in real time.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial' font-weight='900' font-size='30' text-anchor='middle' fill='%23FF5A36'%3EDD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a studio-style portfolio. Name and one line at the top, then a grid of big colour cards (one per piece of work,
+   each with a number or a drawing), then "about", then contact. No photographs. */
+:root{
+  --bg:#F4F1EC; --ink:#111111; --muted:#5B5853; --line:#DDD7CE;
+  --c1:#FF5A36; --c2:#1F3CFF; --c3:#FFD23F; --c4:#0E9F6E; --c6:#E9D8FF; --c7:#B8F2E6; --c8:#FFC2D1;
+  --display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--display);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--c2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+
+header{padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--c1)}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-block;text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink)}
+.pill.solid{background:var(--ink);color:var(--bg)}
+.pill:hover{background:var(--ink);color:var(--bg)}
+
+.intro{padding-block:54px 34px}
+h1{font-weight:800;font-size:clamp(48px,11vw,150px);line-height:.88;letter-spacing:-.045em;margin:0}
+h1 em{font-style:normal;color:var(--c1)}
+.tag{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin-top:22px}
+.tag p{margin:0;font-size:clamp(19px,2.4vw,28px);line-height:1.25;max-width:30ch;font-weight:500}
+.tag .meta{font-family:var(--mono);font-size:13.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;padding-bottom:20px}
+.card{container-type:inline-size;border-radius:26px;padding:26px;min-height:310px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative;overflow:hidden;min-width:0}
+.card .k{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;opacity:.8}
+.card h2{margin:0 0 8px;font-weight:800;font-size:clamp(26px,3vw,38px);line-height:1;letter-spacing:-.025em}
+.card p{margin:0;font-size:16px;line-height:1.45;max-width:42ch}
+.word{font-weight:800;font-size:min(var(--f),130px);line-height:.9;letter-spacing:-.045em;margin-bottom:14px;white-space:nowrap}
+.big{font-weight:800;font-size:clamp(64px,9vw,128px);line-height:.85;letter-spacing:-.05em}
+.big small{font-size:.38em;letter-spacing:-.02em}
+.w7{grid-column:span 7}.w5{grid-column:span 5}.w4{grid-column:span 4}.w8{grid-column:span 8}.w6{grid-column:span 6}.w12{grid-column:span 12}
+.o{background:var(--c1);color:#111}.b{background:var(--c2);color:#fff}.y{background:var(--c3);color:#111}.g{background:var(--c4);color:#fff}
+.k5{background:#111;color:#F3F0EA}.l{background:var(--c6);color:#111}.m{background:var(--c7);color:#111}.p{background:var(--c8);color:#111}
+.soon{position:absolute;top:22px;right:22px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;border:1.5px solid currentColor;border-radius:999px;padding:4px 10px}
+.card svg{display:block;width:100%;height:auto;max-height:170px}
+.bars{display:grid;gap:8px;font-family:var(--mono);font-size:13px}
+.bar{height:22px;border-radius:6px;background:rgba(255,255,255,.18);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;background:#fff;border-radius:6px}
+.stack{display:flex;gap:8px;align-items:flex-end;height:110px}
+.stack span{flex:1;border-radius:8px 8px 4px 4px;background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-family:var(--mono);font-size:13px;border:1.5px solid currentColor;border-radius:999px;padding:4px 10px}
+
+footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
+.cta{background:var(--c1);color:#111;border-radius:30px;padding:clamp(28px,5vw,60px);display:grid;gap:22px}
+.cta h3{margin:0;font-weight:800;font-size:clamp(38px,7vw,96px);line-height:.9;letter-spacing:-.045em}
+.cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.cta .pill{border-color:#111}
+.cta .pill:hover,.cta .pill.solid{background:#111;color:#FF5A36}
+.fine{margin-top:18px;font-family:var(--mono);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
 </head>
 <body>
-<p>Daniel David. The site is on its way.</p>
+<header class="wrap">
+  <div class="top">
+    <a class="logo" href="#top">Daniel David<span>.</span></a>
+    <nav aria-label="Links">
+      <a class="pill" href="#work">Work</a>
+      <a class="pill solid" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap intro">
+  <h1>AI R&amp;D that works<br>in the <em>real world.</em></h1>
+  <div class="tag">
+    <p>Staff AI engineer. From surgical robots to language models: I take a hard problem from the first experiment to a system people rely on.</p>
+    <span class="meta">Lisbon · remote · EN / PT</span>
+  </div>
+</div>
+
+<div class="wrap grid" id="work">
+  <article class="card o w7">
+    <span class="k">Microscope · OCT</span>
+    <div><div class="word" style="--f:13.8cqi">Segmentation</div><p>Pixel-accurate outlines of the cornea, iris, lens and incisions, in surgical video and optical coherence tomography volumes.</p></div>
+  </article>
+  <article class="card b w5">
+    <span class="k">Frame by frame</span>
+    <div><div class="word" style="--f:20.6cqi">Tracking</div><p>Multi-object trackers that follow instruments and anatomy through live surgical video.</p></div>
+  </article>
+  <article class="card y w4">
+    <span class="k">Instruments · landmarks</span>
+    <div><div class="word" style="--f:18.3cqi">Detection</div><p>Real-time detectors for surgical tool tips and markers, trained and compared across model families.</p></div>
+  </article>
+  <article class="card g w4">
+    <span class="k">Vision backbones</span>
+    <div><div class="word" style="--f:13.8cqi">Transformers</div><p>Self-supervised Vision Transformers as feature extractors under segmentation heads.</p></div>
+  </article>
+  <article class="card p w4">
+    <span class="k">Generative pretraining</span>
+    <div><div class="word" style="--f:18.3cqi">Diffusion</div><p>Encoders pretrained with a denoising objective on unlabeled surgical images, instead of generic weights.</p></div>
+  </article>
+  <article class="card k5 w5">
+    <span class="k">FP16 · INT8</span>
+    <div><div class="word" style="--f:13.8cqi">Quantization</div><p>Quantization-aware training and lower-precision engines that keep accuracy while cutting latency.</p></div>
+  </article>
+  <article class="card b w7">
+    <span class="k">1 Hz → 50 Hz</span>
+    <div><div class="word" style="--f:18.3cqi">Real-time</div><p>TensorRT engines and zero-copy GPU memory between acquisition and inference made a model fast enough for live surgery.</p></div>
+  </article>
+  <article class="card m w6">
+    <span class="k">Synthetic ground truth</span>
+    <div><div class="word" style="--f:16.5cqi">Simulation</div><p>Simulated surgical scenes that write pixel-accurate labels for every frame, to test and train vision models.</p></div>
+  </article>
+  <article class="card o w6">
+    <span class="k">Automated cataract surgery</span>
+    <div><div class="word" style="--f:20.6cqi">Robotics</div><p>Vision for a surgical robot: models whose outputs the robot's planner acts on, under clinical release criteria.</p></div>
+  </article>
+  <article class="card l w4">
+    <span class="k">Smarter labeling</span>
+    <div><div class="word" style="--f:11.0cqi">Active learning</div><p>Uncertainty picks the hardest images for annotators first.</p></div>
+  </article>
+  <article class="card y w4">
+    <span class="k">Calibration · drift</span>
+    <div><div class="word" style="--f:15.0cqi">Uncertainty</div><p>Confidence calibration and out-of-distribution detection flag data the model has not seen.</p></div>
+  </article>
+  <article class="card g w4">
+    <span class="k">Distributed training</span>
+    <div><div class="word" style="--f:18.3cqi">Multi-GPU</div><p>From single machines to a multi-node GPU cluster with data-parallel training.</p></div>
+  </article>
+  <article class="card k5 w4">
+    <span class="k">Turing · OpenAI</span>
+    <div><div class="word" style="--f:24cqi">LLMs</div><p>Alignment work on the behavior of ChatGPT with OpenAI researchers.</p></div>
+  </article>
+  <article class="card p w4">
+    <span class="k">Built and launched</span>
+    <div><div class="word" style="--f:24cqi">Agents</div><p>An LLM agent for WhatsApp that qualifies leads and books appointments on its own.</p></div>
+  </article>
+  <article class="card l w4">
+    <span class="k">Reproducible models</span>
+    <div><div class="word" style="--f:24cqi">MLOps</div><p>Experiment tracking, model registry, regression tests and release reports with MLflow.</p></div>
+  </article>
+  <article class="card k5 w12">
+    <span class="soon">In progress</span><span class="k">Open work</span>
+    <div><div class="word" style="--f:15.0cqi">Open source</div><p>Fixes and examples for the vision and inference libraries I use every day.</p></div>
+  </article>
+</div>
+
+</main>
+
+<footer class="wrap" id="contact">
+  <div class="cta">
+    <h3>Let's build something together.</h3>
+    <div class="row">
+      <a class="pill solid" href="https://www.linkedin.com/in/danielcdavid" rel="me noopener">LinkedIn</a>
+      <a class="pill" href="https://github.com/dan-david" rel="me noopener">GitHub</a>
+    </div>
+  </div>
+  <div class="fine"><span>© Daniel David, 2026</span><span>Remote from Portugal · contractor or employer of record</span></div>
+</footer>
 </body>
 </html>

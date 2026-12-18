@@ -25,6 +25,8 @@ jobs:
           enable-cache: false
       - name: Install (from uv.lock)
         run: uv sync --locked
+      - name: Page is built from content
+        run: uv run python build.py --check
       - name: Lint
         run: uv run ruff check .
       - name: Format

@@ -1,0 +1,143 @@
+# Everything personal on the site lives in this file. Edit it and run `uv run python build.py`.
+
+[site]
+name = "Daniel David"
+initials = "DD"
+description = "Daniel David, Staff AI engineer in Lisbon. Computer vision for surgical robotics and the engineering that makes it run in real time."
+noindex = true  # keep search engines away until the text is final
+year = 2026
+
+[intro]
+# One line per row of the headline; *text* is highlighted.
+headline = ["AI R&D that works", "in the *real world.*"]
+tagline = "Staff AI engineer. From surgical robots to language models: I take a hard problem from the first experiment to a system people rely on."
+meta = "Lisbon · remote · EN / PT"
+
+# Cards, in order. color: o (orange), b (blue), y (yellow), g (green), k5 (black), l (lilac), m (mint), p (pink).
+# width: w4, w5, w6, w7, w8 or w12 out of 12 columns per row.
+
+[[cards]]
+word = "Segmentation"
+kicker = "Microscope · OCT"
+text = "Pixel-accurate outlines of the cornea, iris, lens and incisions, in surgical video and optical coherence tomography volumes."
+color = "o"
+width = "w7"
+
+[[cards]]
+word = "Tracking"
+kicker = "Frame by frame"
+text = "Multi-object trackers that follow instruments and anatomy through live surgical video."
+color = "b"
+width = "w5"
+
+[[cards]]
+word = "Detection"
+kicker = "Instruments · landmarks"
+text = "Real-time detectors for surgical tool tips and markers, trained and compared across model families."
+color = "y"
+width = "w4"
+
+[[cards]]
+word = "Transformers"
+kicker = "Vision backbones"
+text = "Self-supervised Vision Transformers as feature extractors under segmentation heads."
+color = "g"
+width = "w4"
+
+[[cards]]
+word = "Diffusion"
+kicker = "Generative pretraining"
+text = "Encoders pretrained with a denoising objective on unlabeled surgical images, instead of generic weights."
+color = "p"
+width = "w4"
+
+[[cards]]
+word = "Quantization"
+kicker = "FP16 · INT8"
+text = "Quantization-aware training and lower-precision engines that keep accuracy while cutting latency."
+color = "k5"
+width = "w5"
+
+[[cards]]
+word = "Real-time"
+kicker = "1 Hz → 50 Hz"
+text = "TensorRT engines and zero-copy GPU memory between acquisition and inference made a model fast enough for live surgery."
+color = "b"
+width = "w7"
+
+[[cards]]
+word = "Simulation"
+kicker = "Synthetic ground truth"
+text = "Simulated surgical scenes that write pixel-accurate labels for every frame, to test and train vision models."
+color = "m"
+width = "w6"
+
+[[cards]]
+word = "Robotics"
+kicker = "Automated cataract surgery"
+text = "Vision for a surgical robot: models whose outputs the robot's planner acts on, under clinical release criteria."
+color = "o"
+width = "w6"
+
+[[cards]]
+word = "Active learning"
+kicker = "Smarter labeling"
+text = "Uncertainty picks the hardest images for annotators first."
+color = "l"
+width = "w4"
+
+[[cards]]
+word = "Uncertainty"
+kicker = "Calibration · drift"
+text = "Confidence calibration and out-of-distribution detection flag data the model has not seen."
+color = "y"
+width = "w4"
+
+[[cards]]
+word = "Multi-GPU"
+kicker = "Distributed training"
+text = "From single machines to a multi-node GPU cluster with data-parallel training."
+color = "g"
+width = "w4"
+
+[[cards]]
+word = "LLMs"
+kicker = "Turing · OpenAI"
+text = "Alignment work on the behavior of ChatGPT with OpenAI researchers."
+color = "k5"
+width = "w4"
+
+[[cards]]
+word = "Agents"
+kicker = "Built and launched"
+text = "An LLM agent for WhatsApp that qualifies leads and books appointments on its own."
+color = "p"
+width = "w4"
+
+[[cards]]
+word = "MLOps"
+kicker = "Reproducible models"
+text = "Experiment tracking, model registry, regression tests and release reports with MLflow."
+color = "l"
+width = "w4"
+
+[[cards]]
+word = "Open source"
+kicker = "Open work"
+text = "Fixes and examples for the vision and inference libraries I use every day."
+color = "k5"
+width = "w12"
+in_progress = true
+
+[contact]
+heading = "Let's build something together."
+note = "Remote from Portugal · contractor or employer of record"
+
+[[contact.links]]
+label = "LinkedIn"
+url = "https://www.linkedin.com/in/danielcdavid"
+primary = true
+
+[[contact.links]]
+label = "GitHub"
+url = "https://github.com/dan-david"
