@@ -58,3 +58,12 @@ def test_check_fails_when_out_of_date(tmp_path):
     assert build.main(["--check", "--out", str(out)]) == 1
     assert build.main(["--out", str(out)]) == 0
     assert build.main(["--check", "--out", str(out)]) == 0
+
+
+def test_example_content_builds_without_personal_data(tmp_path):
+    out = tmp_path / "index.html"
+    assert build.main(["--content", str(ROOT / "examples" / "site.toml"), "--out", str(out)]) == 0
+    page = out.read_text()
+    assert "Jane Doe" in page
+    personal = tomllib.loads((ROOT / "content" / "site.toml").read_text())["site"]["name"]
+    assert personal not in page

@@ -33,6 +33,21 @@ uv run python build.py         # writes public/index.html
 Every value is HTML-escaped; in the headline, `*text*` is highlighted. Cards pick a colour, a width and a drawing from
 [`templates/drawings/`](templates/drawings). CI fails if `public/index.html` is not rebuilt after a content change.
 
+## Make it yours
+
+This repository is a template: press **Use this template** on GitHub (or fork it), then
+
+```bash
+cp examples/site.toml content/site.toml   # start from the example
+$EDITOR content/site.toml                 # your name, headline, cards, education and links
+uv run python build.py                     # writes public/index.html
+uv run python serve.py                     # look at it on http://127.0.0.1:8796
+```
+
+Add a drawing by dropping an SVG fragment (paths with `pathLength="1"`) into `templates/drawings/` and naming it in a
+card. `public/` works on any static host (GitHub Pages, Cloudflare Pages, Netlify); the deploy hook and `deploy/pull.sh`
+are only needed if you self-host like I do.
+
 ## Run it
 
 ```bash
@@ -74,6 +89,7 @@ releases and the changelog. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ```
 content/site.toml   everything personal on the site
+examples/site.toml  an example to start a site of your own
 templates/          the page template and the card drawings
 build.py            renders the template into public/index.html
 public/index.html   the generated site (committed, so the server needs no build)

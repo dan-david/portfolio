@@ -1,0 +1,77 @@
+# An example to start from. Copy it over content/site.toml, edit, and run `uv run python build.py`.
+
+[site]
+name = "Jane Doe"
+initials = "JD"
+description = "Jane Doe, machine learning engineer. Models for speech and the systems that serve them."
+noindex = false
+year = 2026
+
+[intro]
+# One line per row of the headline; *text* is highlighted.
+headline = ["Machine learning", "that *ships.*"]
+tagline = "ML engineer. I train speech models and build the services that run them for millions of people."
+meta = "Berlin · remote · EN / DE"
+
+# Cards, in order. color: o (orange), b (blue), y (yellow), g (green), k5 (black), l (lilac), m (mint), p (pink).
+# width: w4, w5, w6, w7 or w8 out of 12 columns per row. drawing: a file in templates/drawings/ (without .svg).
+
+[[cards]]
+word = "Transformers"
+kicker = "Speech recognition"
+text = "Encoder-decoder models for speech in twelve languages."
+color = "b"
+width = "w7"
+drawing = "transformers"
+
+[[cards]]
+word = "Real-time"
+kicker = "Streaming"
+text = "Captions that appear while people are still speaking."
+color = "o"
+width = "w5"
+drawing = "real-time"
+
+[[cards]]
+word = "Quantization"
+kicker = "INT8 · on device"
+text = "Models small enough to run on a phone without a network."
+color = "k5"
+width = "w6"
+drawing = "quantization"
+
+[[cards]]
+word = "Open source"
+kicker = "Side projects"
+text = "Fixes and examples for the libraries I use every day."
+color = "m"
+width = "w6"
+drawing = "open-source"
+in_progress = true
+
+[education]
+degree = "M.Sc. in Computer Science"
+school = "Example University"
+years = "2016 – 2018"
+summary = "Machine learning, signal processing and distributed systems."
+
+[[education.courses]]
+name = "Machine Learning"
+about = "Supervised and unsupervised learning"
+
+[[education.courses]]
+name = "Speech Processing"
+about = "Acoustic models and language models"
+
+[[education.courses]]
+name = "Distributed Systems"
+about = "Consistency, replication and fault tolerance"
+
+[contact]
+heading = "Let's talk."
+note = "Open to remote roles"
+
+[[contact.links]]
+label = "GitHub"
+url = "https://github.com/"
+primary = true
