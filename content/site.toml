@@ -145,6 +145,36 @@ width = "w12"
 drawing = "open-source"
 in_progress = true
 
+[education]
+degree = "M.S. in Analytics"
+school = "Georgia Institute of Technology"
+years = "2019 – 2021"
+summary = "The math under the models: machine learning, high-dimensional data, optimization and simulation, and how people work with the systems built on them."
+
+[[education.courses]]
+name = "Machine Learning"
+about = "Supervised and unsupervised learning, kernels, neural networks"
+
+[[education.courses]]
+name = "High-Dimensional Data Analysis"
+about = "Images, tensors and functional data; sparsity and low-rank methods"
+
+[[education.courses]]
+name = "Human-Computer Interaction"
+about = "Designing and evaluating how people use intelligent systems"
+
+[[education.courses]]
+name = "Simulation"
+about = "Stochastic models and Monte Carlo methods"
+
+[[education.courses]]
+name = "Deterministic Optimization"
+about = "Linear, integer and convex programming"
+
+[[education.courses]]
+name = "Analytics Modeling"
+about = "Regression, classification, time series"
+
 [contact]
 heading = "Let's build something together."
 note = "Remote from Portugal · contractor or employer of record"
