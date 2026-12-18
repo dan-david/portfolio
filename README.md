@@ -3,6 +3,7 @@
 [![CI/CD](https://github.com/dan-david/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/dan-david/portfolio/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/dan-david/portfolio/actions/workflows/codeql.yml/badge.svg)](https://github.com/dan-david/portfolio/actions/workflows/codeql.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dan-david/portfolio/badge)](https://scorecard.dev/viewer/?uri=github.com/dan-david/portfolio)
+[![Release](https://img.shields.io/github/v/release/dan-david/portfolio)](https://github.com/dan-david/portfolio/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 My personal site: **[danieldavid.apexdigitallabs.io](https://danieldavid.apexdigitallabs.io)**
@@ -54,14 +55,37 @@ so no port is open to the internet.
 - **CD**: when CI passes on `main`, the Deploy job calls `POST /_deploy` signed with HMAC-SHA256 (the secret is a
   `production` environment secret, available to `main` only), the server pulls the new commit (`deploy/pull.sh`),
   and the job waits until the live page is that commit. A 5-minute pull timer stays as a fallback.
+- **Releases**: release-please, [Semantic Versioning](https://semver.org/), [changelog](CHANGELOG.md).
 
 ## Development
 
 ```bash
 uv sync                      # Python 3.12 and the dev tools, pinned in uv.lock
-uv run pre-commit install    # ruff and gitleaks before every commit
+uv run pre-commit install    # ruff, gitleaks and Conventional Commit messages before every commit
 uv run ruff check . && uv run ruff format --check .
 uv run pytest
+```
+
+Changes reach `main` only through pull requests with passing checks and signed commits. Pull request titles follow
+[Conventional Commits](https://www.conventionalcommits.org/) with the Jira key, and release-please turns them into
+releases and the changelog. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Layout
+
+```
+content/site.toml   everything personal on the site
+templates/          the page template and the card drawings
+build.py            renders the template into public/index.html
+public/index.html   the generated site (committed, so the server needs no build)
+public/robots.txt
+serve.py            the static server
+deploy/pull.sh      update from GitHub (run on a timer)
+tests/              server, page and build tests
+.github/workflows/  CI/CD, CodeQL, OpenSSF Scorecard, PR title, release
+.github/            pull request and issue templates, Dependabot
+CONTRIBUTING.md     branches, commits, pull requests and releases
+SECURITY.md         how to report a vulnerability, what is checked
+docs/               screenshots for this README
 ```
 
 ## License
