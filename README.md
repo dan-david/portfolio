@@ -11,12 +11,13 @@ template and writes `public/index.html`.
 
 - **Cards for the ideas I work with** (segmentation, transformers, quantization, agents…), each with a line drawing
   that draws itself when you hover it (SVG `stroke-dashoffset` animation; on touch screens it plays once as the card scrolls into view).
+- **Education:** the M.S. in Analytics and the courses that matter for the work.
 - **Fast:** one HTML file of about 20 KB plus two web fonts; no images to load.
 
 ## Edit the content
 
 ```bash
-$EDITOR content/site.toml       # name, headline, cards, links
+$EDITOR content/site.toml       # name, headline, cards, education, links
 uv run python build.py         # writes public/index.html
 ```
 

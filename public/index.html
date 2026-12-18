@@ -78,6 +78,18 @@ h1 em{font-style:normal;color:var(--c1)}
 }
 @media (max-width:900px){.card .ill{width:min(22%,84px)}}
 
+section{padding-block:60px 30px}
+.edu{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:30px 50px;border-top:2px solid var(--ink);padding-top:26px}
+.edu .k{font-family:var(--mono);font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.edu h3{margin:10px 0 6px;font-weight:800;font-size:clamp(40px,6vw,76px);line-height:.92;letter-spacing:-.04em}
+.edu .school{font-family:var(--mono);font-size:14px;color:var(--muted);margin:0 0 16px}
+.edu p{margin:0;max-width:44ch;font-size:18px}
+.courses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.courses li{border:2px solid var(--ink);border-radius:20px;padding:16px 18px;display:grid;gap:4px}
+.courses b{font-weight:800;font-size:20px;line-height:1.1;letter-spacing:-.015em}
+.courses span{color:var(--muted);font-size:15px}
+@media (max-width:1000px){.courses{grid-template-columns:1fr 1fr}}@media (max-width:800px){.edu{grid-template-columns:1fr}}@media (max-width:520px){.courses{grid-template-columns:1fr}}
+
 footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
 .cta{background:var(--c1);color:#111;border-radius:30px;padding:clamp(28px,5vw,60px);display:grid;gap:22px}
 .cta h3{margin:0;font-weight:800;font-size:clamp(38px,7vw,96px);line-height:.9;letter-spacing:-.045em}
@@ -93,6 +105,7 @@ footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
     <a class="logo" href="#top">Daniel David<span>.</span></a>
     <nav aria-label="Links">
       <a class="pill" href="#work">Work</a>
+      <a class="pill" href="#about">Education</a>
       <a class="pill solid" href="#contact">Contact</a>
     </nav>
   </div>
@@ -174,6 +187,24 @@ footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
   </article>
 </div>
 
+<section class="wrap" id="about">
+  <div class="edu">
+    <div>
+      <span class="k">Education</span>
+      <h3>M.S. in Analytics</h3>
+      <p class="school">Georgia Institute of Technology · 2019 – 2021</p>
+      <p>The math under the models: machine learning, high-dimensional data, optimization and simulation, and how people work with the systems built on them.</p>
+    </div>
+    <ul class="courses" aria-label="Coursework">
+      <li><b>Machine Learning</b><span>Supervised and unsupervised learning, kernels, neural networks</span></li>
+      <li><b>High-Dimensional Data Analysis</b><span>Images, tensors and functional data; sparsity and low-rank methods</span></li>
+      <li><b>Human-Computer Interaction</b><span>Designing and evaluating how people use intelligent systems</span></li>
+      <li><b>Simulation</b><span>Stochastic models and Monte Carlo methods</span></li>
+      <li><b>Deterministic Optimization</b><span>Linear, integer and convex programming</span></li>
+      <li><b>Analytics Modeling</b><span>Regression, classification, time series</span></li>
+    </ul>
+  </div>
+</section>
 </main>
 
 <footer class="wrap" id="contact">
