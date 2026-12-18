@@ -5,6 +5,8 @@
 
 My personal site: **[danieldavid.apexdigitallabs.io](https://danieldavid.apexdigitallabs.io)**
 
+![The top of the site](docs/preview.png)
+
 One static page, no framework: hand-written HTML, CSS and a few lines of JavaScript. The text lives in
 [`content/site.toml`](content/site.toml); a small standard-library script ([`build.py`](build.py)) puts it into the
 template and writes `public/index.html`.
@@ -12,7 +14,11 @@ template and writes `public/index.html`.
 - **Cards for the ideas I work with** (segmentation, transformers, quantization, agents…), each with a line drawing
   that draws itself when you hover it (SVG `stroke-dashoffset` animation; on touch screens it plays once as the card scrolls into view).
 - **Education:** the M.S. in Analytics and the courses that matter for the work.
+- **Responsive** down to phone width, with a dark mode that follows the system setting.
+- **Accessible motion:** with "reduce motion" switched on, the drawings show complete and nothing animates.
 - **Fast:** one HTML file of about 20 KB plus two web fonts; no images to load.
+
+![A card mid-drawing](docs/hover.png)
 
 ## Edit the content
 
@@ -36,7 +42,8 @@ headers (Content-Security-Policy, nosniff, no framing). Any static host works ju
 ## How it is checked
 
 - **CI** (GitHub Actions, every push and pull request): ruff lint and format; pytest for the server (no path traversal,
-  strict headers), the build (escaping, validation, up to date).
+  strict headers), the build (escaping, validation, up to date) and for the page (balanced tags, unique ids, working anchors, https links, accessible
+  drawings, no external scripts).
 
 ## Development
 
