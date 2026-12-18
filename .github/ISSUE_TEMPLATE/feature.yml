@@ -1,0 +1,11 @@
+name: Feature
+description: An idea for the site
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should change, and why it helps a visitor.
+    validations:
+      required: true
