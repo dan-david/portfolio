@@ -18,4 +18,6 @@ Do not open a public issue. I reply within a few days.
 ## Design
 
 - The server serves only `public/`, answers GET and HEAD, and sends a strict Content-Security-Policy.
+- The deploy hook accepts only requests signed with HMAC-SHA256 and less than five minutes old. The secret lives in a
+  GitHub Actions secret and in a file on the server, never in the repository.
 - The server is reachable only through a Cloudflare Tunnel: no port is open on the host.
