@@ -1,6 +1,8 @@
 # danieldavid.apexdigitallabs.io
 
 [![CI](https://github.com/dan-david/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/dan-david/portfolio/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/dan-david/portfolio/actions/workflows/codeql.yml/badge.svg)](https://github.com/dan-david/portfolio/actions/workflows/codeql.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/dan-david/portfolio/badge)](https://scorecard.dev/viewer/?uri=github.com/dan-david/portfolio)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 My personal site: **[danieldavid.apexdigitallabs.io](https://danieldavid.apexdigitallabs.io)**
@@ -44,12 +46,14 @@ headers (Content-Security-Policy, nosniff, no framing). Any static host works ju
 - **CI** (GitHub Actions, every push and pull request): ruff lint and format; pytest for the server (no path traversal,
   strict headers), the build (escaping, validation, up to date) and for the page (balanced tags, unique ids, working anchors, https links, accessible
   drawings, no external scripts).
+- **Security**: CodeQL, OpenSSF Scorecard, gitleaks, zizmor, ruff's bandit rules; every action pinned to a commit SHA.
+  See [SECURITY.md](SECURITY.md).
 
 ## Development
 
 ```bash
 uv sync                      # Python 3.12 and the dev tools, pinned in uv.lock
-uv run pre-commit install    # ruff before every commit
+uv run pre-commit install    # ruff and gitleaks before every commit
 uv run ruff check . && uv run ruff format --check .
 uv run pytest
 ```
