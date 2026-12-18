@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   push:
@@ -53,3 +53,33 @@ jobs:
           persist-credentials: false
       - name: Scan the whole history
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --verbose
+
+  deploy:
+    name: Deploy
+    needs: [test, workflows, secrets]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://danieldavid.apexdigitallabs.io
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Trigger the signed deploy hook
+        env:
+          DEPLOY_SECRET: ${{ secrets.DEPLOY_SECRET }}
+        run: |
+          ts=$(date +%s)
+          sig=$(printf '%s.%s' "$ts" "$GITHUB_SHA" | openssl dgst -sha256 -hmac "$DEPLOY_SECRET" -hex | awk '{print $NF}')
+          curl -fsS -X POST "https://danieldavid.apexdigitallabs.io/_deploy" \
+            -H "X-Deploy-Timestamp: $ts" -H "X-Deploy-Signature: $sig" --data "$GITHUB_SHA"
+      - name: Wait until the live page is this commit
+        run: |
+          want=$(sha256sum public/index.html | cut -d' ' -f1)
+          for i in $(seq 1 40); do
+            got=$(curl -fsSL "https://danieldavid.apexdigitallabs.io/?v=$GITHUB_SHA" | sha256sum | cut -d' ' -f1 || true)
+            if [ "$got" = "$want" ]; then echo "live after $((i*15)) s"; exit 0; fi
+            sleep 15
+          done
+          echo "the live site does not serve this commit after 10 minutes"; exit 1
