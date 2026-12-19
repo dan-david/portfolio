@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/dan-david/portfolio/compare/v1.0.0...v1.0.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **site:** keep only confirmed claims ([#26](https://github.com/dan-david/portfolio/issues/26)) ([7cf86dc](https://github.com/dan-david/portfolio/commit/7cf86dc2764d8e91ffdebfa89b711cc5a455188d))
+
 ## 1.0.0 (2026-12-18)
 
 
