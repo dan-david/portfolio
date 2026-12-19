@@ -147,20 +147,20 @@ footer{padding-block:40px calc(40px + env(safe-area-inset-bottom,0px))}
     <div><div class="word" style="--f:13.8cqi">Transformers</div><p>Self-supervised Vision Transformers as feature extractors under segmentation heads.</p></div>
   </article>
   <article class="card p w4">
-    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" class="dash" d="M14 20h1M30 14h1M22 36h1M42 26h1M12 52h1M36 46h1M52 12h1M28 62h1"/><path pathLength="1" d="M60 60m-4 0a4 4 0 1 0 8 0a10 10 0 1 0-20 0a16 16 0 1 0 32 0a22 22 0 1 0-44 0a28 28 0 1 0 56 0"/></svg><span class="k">Generative pretraining</span>
-    <div><div class="word" style="--f:18.3cqi">Diffusion</div><p>Encoders pretrained with a denoising objective on unlabeled surgical images, instead of generic weights.</p></div>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" class="dash" d="M14 20h1M30 14h1M22 36h1M42 26h1M12 52h1M36 46h1M52 12h1M28 62h1"/><path pathLength="1" d="M60 60m-4 0a4 4 0 1 0 8 0a10 10 0 1 0-20 0a16 16 0 1 0 32 0a22 22 0 1 0-44 0a28 28 0 1 0 56 0"/></svg><span class="k">Teacher → student</span>
+    <div><div class="word" style="--f:13.8cqi">Distillation</div><p>A large segmentation model distilled into a smaller, faster student network for real-time inference.</p></div>
   </article>
   <article class="card k5 w5">
-    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M8 80 C28 20 52 20 60 60 C68 100 92 100 112 40"/><path pathLength="1" class="dash" d="M8 80h12V44h12V28h12v12h12v28h12v20h12V84h12V60h12V40h4"/></svg><span class="k">FP16 · INT8</span>
-    <div><div class="word" style="--f:13.8cqi">Quantization</div><p>Quantization-aware training and lower-precision engines that keep accuracy while cutting latency.</p></div>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M8 80 C28 20 52 20 60 60 C68 100 92 100 112 40"/><path pathLength="1" class="dash" d="M8 80h12V44h12V28h12v12h12v28h12v20h12V84h12V60h12V40h4"/></svg><span class="k">FP16 in production</span>
+    <div><div class="word" style="--f:13.8cqi">Quantization</div><p>FP16 TensorRT engines in the product; INT8 quantization-aware training measured against them.</p></div>
   </article>
   <article class="card b w7">
-    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M8 60h18l8-30 12 60 10-44 8 24 8-10h40"/><circle pathLength="1" cx="104" cy="60" r="6"/></svg><span class="k">1 Hz → 50 Hz</span>
+    <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M8 60h18l8-30 12 60 10-44 8 24 8-10h40"/><circle pathLength="1" cx="104" cy="60" r="6"/></svg><span class="k">Live surgery</span>
     <div><div class="word" style="--f:18.3cqi">Real-time</div><p>TensorRT engines and zero-copy GPU memory between acquisition and inference made a model fast enough for live surgery.</p></div>
   </article>
   <article class="card m w6">
     <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M30 40l30-16 30 16v40l-30 16-30-16Z"/><path pathLength="1" d="M30 40l30 16 30-16M60 56v40"/><path pathLength="1" class="dash" d="M8 104l104-2M20 112l80-1"/></svg><span class="k">Synthetic ground truth</span>
-    <div><div class="word" style="--f:16.5cqi">Simulation</div><p>Simulated surgical scenes that write pixel-accurate labels for every frame, to test and train vision models.</p></div>
+    <div><div class="word" style="--f:16.5cqi">Simulation</div><p>Simulated surgical scenes that write pixel-accurate labels for every frame, to test vision models.</p></div>
   </article>
   <article class="card o w6">
     <svg class="ill" viewBox="0 0 120 120" aria-hidden="true"><path pathLength="1" d="M20 108h44M42 108V88"/><circle pathLength="1" cx="42" cy="82" r="6"/><path pathLength="1" d="M46 78l26-30"/><circle pathLength="1" cx="76" cy="44" r="6"/><path pathLength="1" d="M80 40l22 8"/><path pathLength="1" d="M102 48l10-8M102 48l8 12"/></svg><span class="k">Automated cataract surgery</span>
